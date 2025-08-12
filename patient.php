@@ -65,6 +65,12 @@ include 'header.php';
                                     <h5 class="card-title text-center mb-0 doctor-name">Dr. <?php echo htmlspecialchars($doctor['name']); ?></h5>
                                 </div>
                                 <div class="card-body">
+                                    <?php if (!empty($doctor['address'])): ?>
+                                    <div class="mb-3">
+                                        <i class="fas fa-map-marker-alt text-danger"></i>
+                                        <small class="text-muted"><?php echo htmlspecialchars($doctor['address']); ?></small>
+                                    </div>
+                                    <?php endif; ?>
                                     <form action="book_appointment.php" method="POST">
                                         <input type="hidden" name="doctor_id" value="<?php echo $doctor['id']; ?>">
                                         <div class="mb-3">

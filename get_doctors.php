@@ -6,7 +6,7 @@ function getAllDoctors() {
     global $conn;
     $doctors = [];
     
-    $query = "SELECT id, name FROM users WHERE role='doctor'";
+    $query = "SELECT id, name, address FROM users WHERE role='doctor'";
     $result = $conn->query($query);
     
     if ($result && $result->num_rows > 0) {

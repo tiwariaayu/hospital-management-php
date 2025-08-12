@@ -1,7 +1,7 @@
 <?php
 session_start();
 include("config.php");
-
+include 'header.php';
 if ($_SESSION['role'] !== 'admin') {
     header("Location: index.php");
     exit();
@@ -15,12 +15,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Check if mobile already exists
     $check = mysqli_query($conn, "SELECT * FROM users WHERE mobile='$mobile'");
     if (mysqli_num_rows($check) > 0) {
-        echo "Mobile number already registered.";
+         echo '<div class="alert alert-warning alert-dismissible fade show" role="alert">
+            <strong>Oops!</strong> Mobile number already registered.
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+          </div>';
+
     } else {
-        $query = "INSERT INTO users (name, mobile, password, role) 
-                  VALUES ('$name', '$mobile', '$password', 'doctor')";
+        $address = mysqli_real_escape_string($conn, $_POST['address']);
+        $query = "INSERT INTO users (name, mobile, password, role, address) 
+                  VALUES ('$name', '$mobile', '$password', 'doctor', '$address')";
         if (mysqli_query($conn, $query)) {
-            echo "Doctor added successfully.";
+            echo '<div class="alert alert-success alert-dismissible fade show" role="alert">
+    <strong>Success!</strong> Doctor Added Successfully.
+    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+</div>';
         } else {
             echo "Error: " . mysqli_error($conn);
         }
@@ -48,9 +56,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             <input type="text" name="name" placeholder="Doctor Name" required><br>
             <input type="text" name="mobile" placeholder="Mobile Number" required><br>
             <input type="password" name="password" placeholder="Password" required><br>
+            <textarea name="address" placeholder="Full Address" rows="3" required style="width: 100%; padding: 12px; margin-bottom: 20px; border-radius: 6px; border: none; background: #eee;"></textarea><br>
             <button type="submit">Add Doctor</button>
         </form>
     </div>
 </body>
 
 </html>
+<?php include 'footer.php'; ?>

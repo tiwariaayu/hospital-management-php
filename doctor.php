@@ -32,13 +32,25 @@ include 'header.php';
             <div class="card-body text-center">
                 <h5><?php echo htmlspecialchars($_SESSION['name']); ?></h5>
                 <p class="text-muted fw-bold mb-0">Doctor</p>
+                <?php
+                // Get doctor's address
+                if (isset($_SESSION['mobile'])) {
+                    $mobile = $_SESSION['mobile'];
+                    $query = "SELECT address FROM users WHERE mobile = '$mobile'";
+                    $result = $conn->query($query);
+                    if ($result && $result->num_rows > 0) {
+                        $row = $result->fetch_assoc();
+                        if (!empty($row['address'])) {
+                            echo '<hr>';
+                            echo '<p class="text-muted mb-0"><i class="fas fa-map-marker-alt"></i> ' . htmlspecialchars($row['address']) . '</p>';
+                        }
+                    }
+                }
+                ?>
             </div>
         </div>
     </div>
 </div>
-    </div>
-</div>
 
-
-    <?php include 'footer.php'; ?>
+<?php include 'footer.php'; ?>
 

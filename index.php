@@ -90,6 +90,10 @@ require_once 'config.php';
                 <span class="input-group-text"><i class="fas fa-lock"></i></span>
                 <input type="password" name="password" class="form-control" placeholder="Enter Your Password" required>
             </div>
+            <div class="input-group mb-3">
+                <span class="input-group-text"><i class="fas fa-home"></i></span>
+                <input type="text" name="address" class="form-control" placeholder="Enter Your Address" required>
+            </div>
 
             <div class="role-selection mb-4">
                 <label class="form-label">Select Role:</label>

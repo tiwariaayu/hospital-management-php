@@ -8,6 +8,7 @@ if (isset($_POST['register'])) {
     $mobile   = $_POST['mobile'];
     $password = $_POST['password'];    
     $role     = $_POST['role'];
+    $address  = $_POST['address']; // New field for address
 
     //  Check if mobile is already taken 
     $check_query = "SELECT * FROM users WHERE mobile='$mobile'";
@@ -21,8 +22,8 @@ if (isset($_POST['register'])) {
     }
 
     
-    $query = "INSERT INTO users (name, mobile, password, role)
-              VALUES ('$name', '$mobile', '$password', '$role')";
+    $query = "INSERT INTO users (name, mobile, password, role, address)
+              VALUES ('$name', '$mobile', '$password', '$role', '$address')";
 
     if ($conn->query($query)) {
         $_SESSION['register_success'] = "Registration successful! Please login.";
@@ -50,6 +51,7 @@ if (isset($_POST['login'])) {
 
         if ($password === $user['password']) {
            
+            $_SESSION['id'] = $user['id'];
             $_SESSION['mobile'] = $user['mobile'];
             $_SESSION['name']   = $user['name'];
             $_SESSION['role']   = $user['role'];
