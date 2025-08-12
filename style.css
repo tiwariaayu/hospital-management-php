@@ -1,0 +1,99 @@
+body, html {
+  height: 100%;
+  margin: 0;
+}
+
+.header{
+ font-size: 1.5rem;
+  font-weight: bold;
+  background: linear-gradient(to right, #ff6a00, #ee0979);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+
+  
+  background-clip: text;
+  color: transparent;
+
+}
+
+.form-box {
+    display: none;
+    justify-content: center;
+    height: 100vh;
+    border: 5px line;
+    box-shadow: 20px 10px rgba(0, 0, 0, 0.1);
+    border: 5px solid transparent;
+    align-items: center;
+    border-radius: 10px;
+    background-image: linear-gradient(to right, #ff6a00, #ee0979);
+    background-origin: border-box;
+}
+.form-box.active {
+    display: flex;
+}
+
+.error-message {
+    background-color: rgba(255, 0, 0, 0.2);
+    color: #fff;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    text-align: center;
+    font-weight: bold;
+}
+
+.success-message {
+    background-color: rgba(0, 128, 0, 0.2);
+    color: #fff;
+    padding: 10px;
+    margin-bottom: 15px;
+    border-radius: 5px;
+    text-align: center;
+    font-weight: bold;
+}
+
+input,
+select {
+    width: 100vh;
+    padding: 12px;
+    background: #eee;
+    border-radius: 6px;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    color: #333;
+    margin-bottom: 20px;
+}
+button {
+    width: 100vh;
+    padding: 12px;
+    background: #7494ec;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-size: 20px;
+    font-weight: bold;
+}
+p{
+    font-size: large;
+}
+
+.greet {
+    background: linear-gradient(to right, #ff6a00, #ee0979);
+    text-align: center;
+    margin-top: 40px;
+    color: #333;
+    align-items: center;
+    justify-content: center;
+    
+}
+.greet h1 {
+    
+    font-size: 40px;
+    font-weight: bold;
+}
+.greet h3 {
+    font-size: 2rem;
+    color: white;
+}
+
