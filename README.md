@@ -9,9 +9,6 @@ The system has three types of users:
 2. Doctors
 3. Patients
 
-### Default Admin Credentials
-- Mobile: 9999999999
-- Password: admin123
 
 ## Core Files and Their Functions
 
