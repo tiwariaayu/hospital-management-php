@@ -1,14 +1,9 @@
 function searchDoctors() {
-    const searchInput = document.getElementById('doctorSearch');
-    const searchText = searchInput.value.toLowerCase();
-    const doctorCards = document.getElementsByClassName('doctor-card');
+    const searchText = document.getElementById('doctorSearch')?.value.trim().toLowerCase();
+    if (!searchText) return;
 
-    Array.from(doctorCards).forEach(card => {
-        const doctorName = card.querySelector('.doctor-name').textContent.toLowerCase();
-        if (doctorName.includes(searchText)) {
-            card.style.display = '';
-        } else {
-            card.style.display = 'none';
-        }
+    document.querySelectorAll('.doctor-card').forEach(card => {
+        const doctorName = card.querySelector('.doctor-name')?.textContent.toLowerCase() || '';
+        card.style.display = doctorName.includes(searchText) ? '' : 'none';
     });
 }

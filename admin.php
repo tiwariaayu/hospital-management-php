@@ -12,6 +12,7 @@ include 'header.php';
 <!-- DataTables Bootstrap 5 -->
 <link rel="stylesheet" href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
 <div class="container mt-4">
 
@@ -26,10 +27,16 @@ include 'header.php';
     ?>
 
     <!-- Doctors Section -->
-    <h4 class="mb-3">Doctors</h4>
-    <a href="add_doctor.php" class="btn btn-primary mb-3">Add Doctor</a>
+    <div class="row align-items-center mb-2">
+        <div class="col">
+            <h4 class="fa-solid fa-user-doctor"> Doctors</h4>
+        </div>
+        <div class="col-auto">
+            <a href="add_doctor.php" class="btn btn-primary">Add Doctor</a>
+        </div>
+    </div>
 
-    <div class="table-responsive mb-5">
+    <div class="table-responsive mb-4">
         <table id="doctorTable" class="table table-bordered table-hover align-middle">
             <thead class="table-dark">
                 <tr>
@@ -59,11 +66,17 @@ include 'header.php';
     </div>
 
     <!-- Patients Section -->
-    <h4 class="mb-3">Patients</h4>
-    <a href="add_patient.php" class="btn btn-primary mb-3">Add Patient</a>
+    <div class="row align-items-center mb-2">
+        <div class="col">
+            <h4 class="fa-solid fa-user"> Patients</h4>
+        </div>
+        <div class="col-auto">
+            <a href="add_patient.php" class="btn btn-primary">Add Patient</a>
+        </div>
+    </div>
 
-    <div class="table-responsive mb-5">
-        <table  id="patientTable" class="table table-bordered table-hover align-middle">
+    <div class="table-responsive mb-4">
+        <table id="patientTable" class="table table-bordered table-hover align-middle">
             <thead class="table-dark">
                 <tr>
                     <th>Name</th>

@@ -27,8 +27,8 @@
                 </div>
                 <div class="col-md-4">
                     <h6>Contact Info</h6>
-                    <p class="mb-1"><i class="fas fa-phone"></i> +91 93284623</p>
-                    <p class="mb-1"><i class="fas fa-envelope"></i> hopsital@gmail.com</p>
+                    <p class="mb-2"><i class="fas fa-phone"></i> +91 93284623</p>
+                    <p class="mb-2"><i class="fas fa-envelope"></i> hopsital@gmail.com</p>
         
                 </div>
             </div>
